@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VAGO — Gestão de Reservas</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f5f7fa;color:#172033}header{background:#172033;color:white;padding:24px}main{max-width:1100px;margin:auto;padding:20px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}button{border:0;border-radius:8px;padding:10px 14px;cursor:pointer;background:#172033;color:white}
+.card{background:white;border-radius:12px;padding:18px;margin:12px 0;box-shadow:0 2px 10px #0001}input,select{padding:10px;border:1px solid #ccd2dc;border-radius:7px;margin:4px}table{width:100%;border-collapse:collapse}th,td{padding:9px;border-bottom:1px solid #eee;text-align:left}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.muted{color:#64748b}.result{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header><h1>VAGO</h1><p>Reservas, fila de espera, cardápio, promoções e relatórios.</p></header>
+<main>
+<nav>
+<button onclick="show('restaurantes')">Restaurantes</button><button onclick="show('reservas')">Reservas</button>
+<button onclick="show('fila')">Fila</button><button onclick="show('cardapio')">Cardápio</button>
+<button onclick="show('promocoes')">Promoções</button><button onclick="show('relatorios')">Relatórios</button>
+</nav>
+<section id="restaurantes" class="card"><h2>Buscar restaurantes</h2>
+<div class="grid"><input id="termo" placeholder="nome/endereço"><input id="categoria" placeholder="categoria">
+<input id="capacidade" type="number" placeholder="pessoas"><select id="ordem"><option value="avaliacao">Melhor avaliação</option><option value="nome">Nome</option><option value="capacidade">Capacidade</option></select></div>
+<button onclick="buscarRestaurantes()">Pesquisar</button><div id="listaRestaurantes"></div></section>
+<section id="reservas" class="card" hidden><h2>Disponibilidade e reserva</h2>
+<div class="grid"><input id="rid" type="number" placeholder="ID restaurante"><input id="cid" type="number" placeholder="ID cliente">
+<input id="data" type="datetime-local"><input id="pessoas" type="number" placeholder="Pessoas"></div>
+<button onclick="disponibilidade()">Ver mesas disponíveis</button><div id="mesas"></div></section>
+<section id="fila" class="card" hidden><h2>Fila de espera</h2>
+<div class="grid"><input id="frid" type="number" placeholder="ID restaurante"><input id="fcid" type="number" placeholder="ID cliente"><input id="fpessoas" type="number" placeholder="Pessoas"></div>
+<button onclick="entrarFila()">Entrar na fila</button><button onclick="posicaoFila()">Atualizar posição</button><div id="filaResult"></div></section>
+<section id="cardapio" class="card" hidden><h2>Cardápio</h2><input id="crid" type="number" placeholder="ID restaurante"><input id="ctermo" placeholder="Buscar prato">
+<button onclick="buscarCardapio()">Buscar</button><div id="cardapioResult"></div></section>
+<section id="promocoes" class="card" hidden><h2>Promoções ativas</h2><input id="prid" type="number" placeholder="ID restaurante (opcional)">
+<button onclick="buscarPromocoes()">Atualizar</button><div id="promocoesResult"></div></section>
+<section id="relatorios" class="card" hidden><h2>Relatórios gerenciais</h2>
+<div class="grid"><input id="rrid" type="number" placeholder="ID restaurante"><input id="inicio" type="date"><input id="fim" type="date"></div>
+<button onclick="relatorio()">Gerar relatório</button><div id="relatorioResult"></div></section>
+</main>
+<script src="app.js"></script>
+</body></html>

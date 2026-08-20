@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    container_name: vago-postgres
+    environment:
+      POSTGRES_DB: vago_sistema_ps
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - vago_pgdata:/var/lib/postgresql/data
+volumes:
+  vago_pgdata:

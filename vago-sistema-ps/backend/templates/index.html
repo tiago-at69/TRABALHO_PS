@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VAGO - Gestao de Reservas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>VAGO</h1>
+        <p>Reservas, fila de espera, cardapio, promocoes e relatorios.</p>
+    </header>
+
+    <main>
+        <nav>
+            <button onclick="show('restaurantes')">Restaurantes</button>
+            <button onclick="show('reservas')">Reservas</button>
+            <button onclick="show('fila')">Fila</button>
+            <button onclick="show('cardapio')">Cardapio</button>
+            <button onclick="show('promocoes')">Promocoes</button>
+            <button onclick="show('relatorios')">Relatorios</button>
+        </nav>
+
+        <!-- tela de restaurantes -->
+        <section id="restaurantes" class="card">
+            <h2>Buscar restaurantes</h2>
+            <div class="grid">
+                <input id="termo" placeholder="nome/endereco">
+                <input id="categoria" placeholder="categoria">
+                <input id="capacidade" type="number" placeholder="pessoas">
+                <select id="ordem">
+                    <option value="avaliacao">Melhor avaliacao</option>
+                    <option value="nome">Nome</option>
+                    <option value="capacidade">Capacidade</option>
+                </select>
+            </div>
+            <button onclick="buscarRestaurantes()">Pesquisar</button>
+            <div id="listaRestaurantes"></div>
+        </section>
+
+        <!-- tela de reservas -->
+        <section id="reservas" class="card" hidden>
+            <h2>Disponibilidade e reserva</h2>
+            <div class="grid">
+                <input id="rid" type="number" placeholder="ID restaurante">
+                <input id="cid" type="number" placeholder="ID cliente">
+                <input id="data" type="datetime-local">
+                <input id="pessoas" type="number" placeholder="Pessoas">
+            </div>
+            <button onclick="disponibilidade()">Ver mesas disponiveis</button>
+            <div id="mesas"></div>
+        </section>
+
+        <!-- tela de fila -->
+        <section id="fila" class="card" hidden>
+            <h2>Fila de espera</h2>
+            <div class="grid">
+                <input id="frid" type="number" placeholder="ID restaurante">
+                <input id="fcid" type="number" placeholder="ID cliente">
+                <input id="fpessoas" type="number" placeholder="Pessoas">
+            </div>
+            <button onclick="entrarFila()">Entrar na fila</button>
+            <button onclick="posicaoFila()">Atualizar posicao</button>
+            <div id="filaResult"></div>
+        </section>
+
+        <!-- tela de cardapio -->
+        <section id="cardapio" class="card" hidden>
+            <h2>Cardapio</h2>
+            <input id="crid" type="number" placeholder="ID restaurante">
+            <input id="ctermo" placeholder="Buscar prato">
+            <button onclick="buscarCardapio()">Buscar</button>
+            <div id="cardapioResult"></div>
+        </section>
+
+        <!-- tela de promocoes -->
+        <section id="promocoes" class="card" hidden>
+            <h2>Promocoes ativas</h2>
+            <input id="prid" type="number" placeholder="ID restaurante (opcional)">
+            <button onclick="buscarPromocoes()">Atualizar</button>
+            <div id="promocoesResult"></div>
+        </section>
+
+        <!-- tela de relatorios -->
+        <section id="relatorios" class="card" hidden>
+            <h2>Relatorios gerenciais</h2>
+            <div class="grid">
+                <input id="rrid" type="number" placeholder="ID restaurante">
+                <input id="inicio" type="date">
+                <input id="fim" type="date">
+            </div>
+            <button onclick="relatorio()">Gerar relatorio</button>
+            <div id="relatorioResult"></div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
